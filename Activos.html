@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Activos</title>
+
+<link rel="stylesheet" href="Estilos.css">
+
+<!-- Iconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+<div class="logo">
+<div class="logo-icon">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+
+<div>
+<h2>Inventario</h2>
+<p>Sistema Escolar</p>
+</div>
+</div>
+
+<nav class="menu">
+
+<a href="Dashboard.html"><i class="fa-solid fa-table-columns"></i> Dashboard</a>
+<a href="Activos.html" class="active"><i class="fa-solid fa-box"></i> Activos</a>
+<a href="Movimientos.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimientos</a>
+<a href="Reportes.html"><i class="fa-solid fa-file"></i> Reportes</a>
+<a href="Usuarios.html"><i class="fa-solid fa-users"></i> Usuarios</a>
+
+</nav>
+
+<div class="logout">
+<button onclick="logout()">
+<i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+</button>
+</div>
+
+</aside>
+
+<!-- CONTENIDO -->
+<main class="content">
+
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+    <div>
+        <h1>Gestión de Activos</h1>
+        <p>Administra el inventario institucional</p>
+    </div>
+    <span id="userDisplay" style="font-weight:500; color:#4a5568;"></span>
+</div>
+
+<div class="panel">
+
+<div class="top">
+
+<div class="search">
+<i class="fa fa-search"></i>
+<input type="text" placeholder="Buscar activos..." id="buscar"> 
+</div>
+
+<div>
+
+<button class="btn_nuevo" onclick="abrirModal()">
+<i class="fa fa-plus"></i> Nuevo Activo
+</button>
+
+<button class="btn_exportar">
+<i class="fa-solid fa-file-excel"></i> Exportar
+</button>
+</div>
+</div>
+
+<!-- TABLA -->
+<div class="table-box">
+
+<table>
+<thead>
+<tr>
+<th>N° Inventario</th>
+<th>Nombre</th>
+<th>Tipo</th>
+<th>Estado</th>
+<th>Departamento</th>
+<th>Ubicación</th>
+<th>Cantidad</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody id="tablaActivos"></tbody>
+</table>
+
+<div class="table-footer">
+<span id="contador"></span>
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<!-- MODAL NUEVO ACTIVO -->
+<div id="modalNuevoActivo" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h2>Nuevo Activo</h2>
+<span class="close" onclick="cerrarModalNuevo()">&times;</span>
+</div>
+<div class="modal-body">
+<form id="formNuevoActivo">
+<div class="form-group">
+<label>Nombre:</label>
+<input type="text" id="nuevoNombre" required>
+</div>
+
+<div class="form-group">
+<label>Descripción:</label>
+<input type="text" id="nuevoDescripcion">
+</div>
+
+<div class="form-group">
+<label>Número de Serie:</label>
+<input type="text" id="nuevoNumeroSerie">
+</div>
+
+<div class="form-group">
+<label>Cantidad:</label>
+<input type="number" id="nuevoCantidad" min="1" max="1000" value="1" required>
+</div>
+
+<div class="form-group">
+<label>Categoría:</label>
+<select id="nuevoCategoria" required>
+<option value="">Cargando...</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Ubicación:</label>
+<select id="nuevoUbicacion" required>
+<option value="">Cargando...</option>
+</select>
+</div>
+
+<div class="modal-actions">
+<button type="button" class="btn-cancelar" onclick="cerrarModalNuevo()">Cancelar</button>
+<button type="submit" class="btn-guardar">Agregar Activo</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+
+<!-- MODAL EDITAR ACTIVO -->
+<div id="modalEditar" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h2>Editar Activo</h2>
+<span class="close" onclick="cerrarModalEditar()">&times;</span>
+</div>
+<div class="modal-body">
+<form id="formEditar">
+<div class="form-group">
+<label>Nombre:</label>
+<input type="text" id="editNombre" required>
+</div>
+
+<div class="form-group">
+<label>Descripción:</label>
+<input type="text" id="editDescripcion">
+</div>
+
+<div class="form-group">
+<label>Número de Serie:</label>
+<input type="text" id="editNumeroSerie">
+</div>
+
+<div class="form-group">
+<label>Categoría:</label>
+<select id="editCategoria" required>
+<option value="">Cargando...</option>
+</select>
+</div>
+
+<div class="modal-actions">
+<button type="button" class="btn-cancelar" onclick="cerrarModalEditar()">Cancelar</button>
+<button type="submit" class="btn-guardar">Guardar Cambios</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+
+<!-- MODAL CONFIRMAR ELIMINACIÓN -->
+<div id="modalEliminar" class="modal">
+<div class="modal-content modal-confirm">
+<div class="modal-header">
+<h2>Confirmar Eliminación</h2>
+<span class="close" onclick="cerrarModalEliminar()">&times;</span>
+</div>
+<div class="modal-body">
+<p>¿Estás seguro de que deseas eliminar este activo?</p>
+<p id="nombreActivoEliminar" style="font-weight: bold; color: #ef4444;"></p>
+</div>
+<div class="modal-actions">
+<button type="button" class="btn-cancelar" onclick="cerrarModalEliminar()">Cancelar</button>
+<button type="button" class="btn-eliminar" onclick="confirmarEliminar()">Eliminar</button>
+</div>
+</div>
+</div>
+
+<script src="api.js"></script>
+<script>
+try {
+    if (!isLoggedIn()) {
+        window.location.href = "Login.html";
+    } else {
+        mostrarUsuarioLogueado();
+    }
+} catch (err) {
+    console.error("Error en script inline de Activos:", err);
+}
+</script>
+<script src="Activos.js"></script>
+
+</body>
+</html>

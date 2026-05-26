@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reportes e Informes</title>
+
+<link rel="stylesheet" href="Estilos.css">
+
+<!-- Iconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+<div class="logo">
+<div class="logo-icon">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+
+<div>
+<h2>Inventario</h2>
+<p>Sistema Escolar</p>
+</div>
+</div>
+
+<nav class="menu">
+
+<a href="Dashboard.html"><i class="fa-solid fa-table-columns"></i> Dashboard</a>
+<a href="Activos.html"><i class="fa-solid fa-box"></i> Activos</a>
+<a href="Movimientos.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimientos</a>
+<a href="Reportes.html" class="active"><i class="fa-solid fa-file"></i> Reportes</a>
+<a href="Usuarios.html"><i class="fa-solid fa-users"></i> Usuarios</a>
+
+</nav>
+
+<div class="logout">
+<button onclick="logout()">
+<i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+</button>
+</div>
+
+</aside>
+
+<!-- CONTENIDO -->
+<main class="content">
+
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+    <div>
+        <h1>Reportes e Informes</h1>
+        <p>Análisis estadístico del inventario institucional</p>
+    </div>
+    <span id="userDisplay" style="font-weight:500; color:#4a5568;"></span>
+</div>
+
+
+<div class="panel">
+<div class="top">
+<i class="fa-solid fa-filter"></i>
+<h3>Filtros de Reporte</h3>
+
+<!-- FILTROS -->
+
+<div class="filtros-grid">
+
+<div>
+<label>Tipo de Reporte</label>
+<select id="tipoReporte">
+<option value="Activos">Activos</option>
+<option value="Movimientos">Movimientos</option>
+<option value="Ambos">Ambos</option>
+</select>
+</div>
+
+<div>
+<label>Departamento</label>
+<select id="departamento">
+<option value="">Departamento por defecto</option>
+</select>
+</div>
+
+<div>
+<label>Tipo de Activo</label>
+<select id="tipoActivo">
+<option value="">Todos</option>
+<option value="Mobiliario">Mobiliario</option>
+<option value="Equipo">Equipo</option>
+<option value="Archivo">Archivo</option>
+</select>
+</div>
+
+<div>
+<label>Estado</label>
+<select id="estado">
+<option value="">Todos</option>
+<option value="Activo">Activo</option>
+<option value="Defectuoso">Defectuoso</option>
+<option value="Extraviado">Extraviado</option>
+<option value="Mantenimiento">Mantenimiento</option>
+</select>
+</div>
+
+</div>
+
+<button class="btn_exportar">
+<i class="fa-solid fa-file-excel"></i> Exportar
+</button>
+</div>
+</div>
+
+<!-- RESUMEN -->
+
+<h3>Resumen General del Inventario</h3>
+
+<div class="resumen">
+
+<div class="card-mini">
+<span>Total Activos</span>
+<h2>1547</h2>
+</div>
+
+<div class="card-mini">
+<span>Mobiliario</span>
+<h2>423</h2>
+</div>
+
+<div class="card-mini">
+<span>Equipos</span>
+<h2>689</h2>
+</div>
+
+<div class="card-mini">
+<span>Archivos</span>
+<h2>435</h2>
+</div>
+
+</div>
+
+<!-- ESTADOS -->
+
+<h3>Distribución por Estado</h3>
+
+<div class="resumen">
+
+<div class="estado verde">
+<span>Activo</span>
+<h2 id="estadoActivo">0</h2>
+</div>
+
+<div class="estado amarillo">
+<span>Mantenimiento</span>
+<h2 id="estadoMantenimiento">0</h2>
+</div>
+
+<div class="estado rojo">
+<span>Defectuoso</span>
+<h2 id="estadoDefectuoso">0</h2>
+</div>
+
+<div class="estado azul">
+<span>Extraviado</span>
+<h2 id="estadoExtraviado">0</h2>
+</div>
+
+</div>
+
+<!-- TABLA -->
+<div class="table-box">
+
+  <div class="table-header">
+    <h3>Detalle por Departamento</h3>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Departamento</th>
+        <th>Total Activos</th>
+        <th>Activo</th>
+        <th>Mantenimiento</th>
+        <th>Defectuoso</th>
+        <th>Extraviado</th>
+      </tr>
+    </thead>
+
+    <tbody id="tablaReportes"></tbody>
+
+    <tfoot>
+      <tr>
+        <td><strong>TOTAL</strong></td>
+        <td id="totalActivos"></td>
+        <td id="totalActivo"></td>
+        <td id="totalMantenimiento"></td>
+        <td id="totalDefectuoso"></td>
+        <td id="totalExtraviado"></td>
+      </tr>
+    </tfoot>
+
+  </table>
+
+</div>
+
+</div>
+
+<script src="api.js"></script>
+<script>
+try {
+    if (!isLoggedIn()) {
+        window.location.href = "Login.html";
+    } else {
+        mostrarUsuarioLogueado();
+    }
+} catch (err) {
+    console.error("Error en script inline de Reportes:", err);
+}
+</script>
+<script src="Reportes.js"></script>
+
+</body>
+</html>

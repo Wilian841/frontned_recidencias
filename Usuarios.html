@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usuarios</title>
+
+<link rel="stylesheet" href="Estilos.css">
+
+<!-- Iconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+<div class="logo">
+<div class="logo-icon">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+
+<div>
+<h2>Inventario</h2>
+<p>Sistema Escolar</p>
+</div>
+</div>
+
+<nav class="menu">
+
+<a href="Dashboard.html"><i class="fa-solid fa-table-columns"></i> Dashboard</a>
+<a href="Activos.html"><i class="fa-solid fa-box"></i> Activos</a>
+<a href="Movimientos.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimientos</a>
+<a href="Reportes.html"><i class="fa-solid fa-file"></i> Reportes</a>
+<a href="Usuarios.html" class="active"><i class="fa-solid fa-users"></i> Usuarios</a>
+
+</nav>
+
+<div class="logout">
+<button onclick="logout()">
+<i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+</button>
+</div>
+
+</aside>
+
+<!-- CONTENIDO -->
+
+<main class="content">
+
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+    <div>
+        <h1>Gestión de Usuarios</h1>
+        <p>Administra los usuarios del sistema y sus permisos</p>
+    </div>
+    <span id="userDisplay" style="font-weight:500; color:#4a5568;"></span>
+</div>
+
+
+<div class="panel">
+
+<div class="top">
+
+<div class="search">
+<i class="fa fa-search"></i>
+<input type="text" placeholder="Buscar usuarios..." id="buscar"> 
+</div>
+
+<button class="btn_nuevo" onclick="abrirModal()">
+<i class="fa fa-plus"></i> Nuevo Usuario
+</button>
+
+</div>
+
+
+<div class="filter"> 
+<div class="filter-label">
+<i class="fa-solid fa-filter"></i> 
+Filtrar por rol
+</div>
+
+<select id="Filtro">
+<option value="">Todos los roles</option>
+<option value="Administrador">Administrador</option>
+<option value="Jefe de Departamento">Jefe de Departamento</option>
+<option value="Observador">Observador</option>
+</select>
+</div>
+</div>
+
+
+<div class="table-box"></div>
+<table>
+<thead>
+<tr>
+
+<th>Nombre</th>
+<th>Email</th>
+<th>Rol</th>
+<th>Departamento</th>
+<th>Estado</th>
+<th>Acciones</th>
+</tr>
+</thead>
+
+<tbody id="tablaUsuarios"></tbody>
+
+</table>
+<div class="table-footer">
+<span id="contador"></span>
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<!-- MODAL NUEVO USUARIO -->
+<div id="modalNuevoUsuario" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h2>Nuevo Usuario</h2>
+<span class="close" onclick="cerrarModalNuevo()">&times;</span>
+</div>
+<div class="modal-body">
+<form id="formNuevoUsuario">
+<div class="form-group">
+<label>Nombre:</label>
+<input type="text" id="nuevoNombre" required>
+</div>
+
+<div class="form-group">
+<label>Email:</label>
+<input type="email" id="nuevoEmail" required>
+</div>
+
+<div class="form-group">
+<label>Contraseña:</label>
+<input type="password" id="nuevoPassword" required>
+</div>
+
+<div class="form-group">
+<label>Confirmar Contraseña:</label>
+<input type="password" id="nuevoConfirmPassword" required>
+</div>
+
+<div class="form-group">
+<label>Rol:</label>
+<select id="nuevoRol" required>
+<option value="">Cargando...</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Departamento:</label>
+<select id="nuevoDepartamento" required>
+<option value="">Cargando...</option>
+</select>
+</div>
+
+<div class="modal-footer">
+<button type="button" class="btn-cancelar" onclick="cerrarModalNuevo()">Cancelar</button>
+<button type="button" class="btn-guardar" onclick="guardarNuevoUsuario()">Guardar</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+
+<!-- MODAL EDITAR USUARIO -->
+<div id="modalEditar" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h2>Editar Usuario</h2>
+<span class="close" onclick="cerrarModalEditar()">&times;</span>
+</div>
+<div class="modal-body">
+<form id="formEditar">
+<div class="form-group">
+<label>Nombre:</label>
+<input type="text" id="editNombre" required>
+</div>
+
+<div class="form-group">
+<label>Email:</label>
+<input type="email" id="editEmail" required>
+</div>
+
+<div class="form-group">
+<label>Rol:</label>
+<select id="editRol" required>
+<option value="">Cargando...</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Departamento:</label>
+<select id="editDepartamento" required>
+<option value="">Cargando...</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Estado:</label>
+<select id="editEstado" required>
+<option value="">Selecciona un estado</option>
+<option value="Activo">Activo</option>
+<option value="Inactivo">Inactivo</option>
+</select>
+</div>
+
+<div class="modal-footer">
+<button type="button" class="btn-cancelar" onclick="cerrarModalEditar()">Cancelar</button>
+<button type="button" class="btn-guardar" onclick="guardarCambios()">Guardar Cambios</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+
+<!-- MODAL ELIMINAR USUARIO -->
+<div id="modalEliminar" class="modal">
+<div class="modal-content modal-confirm">
+<div class="modal-header">
+<h2>Confirmar Eliminación</h2>
+<span class="close" onclick="cerrarModalEliminar()">&times;</span>
+</div>
+<div class="modal-body">
+<p>¿Estás seguro de que deseas eliminar el usuario?</p>
+<p id="nombreUsuarioEliminar" style="font-weight: bold; margin-top: 10px;"></p>
+</div>
+<div class="modal-footer">
+<button type="button" class="btn-cancelar" onclick="cerrarModalEliminar()">Cancelar</button>
+<button type="button" class="btn-eliminar" onclick="confirmarEliminar()">Eliminar</button>
+</div>
+</div>
+</div>
+
+<script src="api.js"></script>
+<script>
+try {
+    if (!isLoggedIn()) {
+        window.location.href = "Login.html";
+    } else {
+        mostrarUsuarioLogueado();
+    }
+} catch (err) {
+    console.error("Error en script inline de Usuarios:", err);
+}
+</script>
+<script src="Usuarios.js"></script>
+
+</body>
+</html>
