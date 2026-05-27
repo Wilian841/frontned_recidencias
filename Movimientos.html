@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movimientos</title>
+
+<link rel="stylesheet" href="Estilos.css">
+
+<!-- Iconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+<div class="logo">
+<div class="logo-icon">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+
+<div>
+<h2>Inventario</h2>
+<p>Sistema Escolar</p>
+</div>
+</div>
+
+<nav class="menu">
+
+<a href="Dashboard.html"><i class="fa-solid fa-table-columns"></i> Dashboard</a>
+<a href="Activos.html"><i class="fa-solid fa-box"></i> Activos</a>
+<a href="Movimientos.html" class="active"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimientos</a>
+<a href="Reportes.html"><i class="fa-solid fa-file"></i> Reportes</a>
+<a href="Usuarios.html"><i class="fa-solid fa-users"></i> Usuarios</a>
+
+</nav>
+
+<div class="logout">
+<button onclick="logout()">
+<i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+</button>
+</div>
+
+</aside>
+
+<!-- CONTENIDO -->
+<main class="content">
+
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+    <div>
+        <h1>Movimientos de Inventario</h1>
+        <p>Registro histórico de todas las operaciones</p>
+    </div>
+    <span id="userDisplay" style="font-weight:500; color:#4a5568;"></span>
+</div>
+
+
+<!-- PANEL -->
+<div class="panel">
+
+<div class="top">
+
+<div class="search">
+<i class="fa fa-search"></i>
+<input type="text"placeholder="Buscar movimientos..." id="buscar">
+</div>
+
+<button class="btn_nuevo" onclick="abrirModal()">
+<i class="fa fa-plus"></i> Registrar Movimiento
+</button>
+
+</div>
+
+
+<div class="filter">
+
+<div class="filter-label">
+<i class="fa-solid fa-filter"></i>
+Filtrar por:
+</div>
+
+<select id="filtro">
+<option value="">Todos los tipos</option>
+<option value="Alta">Alta</option>
+<option value="Baja">Baja</option>
+<option value="Reasignación">Reasignación</option>
+<option value="Cambio de estado">Cambio de estado</option>
+</select>
+
+</div>
+
+</div>
+
+
+<!-- TABLA -->
+<div class="table-box">
+
+<table>
+
+<thead>
+
+<tr>
+<th>N° INVENTARIO</th>
+<th>Fecha</th>
+<th>Producto</th>
+<th>Tipo</th>
+<th>Cantidad</th>
+<th>Stock resultante</th>
+<th>Usuario</th>
+<th>Observación</th>
+<th>Estado Movimiento</th>
+<th>Estado Activo</th>
+<th>ACCIONES</th>
+</tr>
+
+</thead>
+
+<tbody id="tablaMovimientos"></tbody>
+
+</table>
+
+<div class="table-footer">
+<span id="contador"></span>
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<!-- MODAL NUEVO MOVIMIENTO -->
+<div id="modalNuevoMovimiento" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h2>Nuevo Movimiento</h2>
+<span class="close" onclick="cerrarModalNuevo()">&times;</span>
+</div>
+<div class="modal-body">
+<form id="formNuevoMovimiento">
+<div class="form-group">
+<label>Activo:</label>
+<select id="nuevoActivo" required>
+<option value="">Cargando activos...</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Tipo de Movimiento:</label>
+<select id="nuevoTipo" required>
+<option value="">Selecciona un tipo</option>
+<option value="Baja">Baja</option>
+<option value="Reasignación">Reasignación</option>
+<option value="Cambio de estado">Cambio de estado</option>
+</select>
+</div>
+
+<div class="form-group" id="grupoDepartamentoDestino" style="display: none;">
+<label>Departamento de destino:</label>
+<select id="nuevoDepartamentoDestino">
+<option value="">Selecciona un departamento</option>
+</select>
+</div>
+
+<div class="form-group" id="grupoEstadoDestino" style="display: none;">
+<label>Nuevo estado:</label>
+<select id="nuevoEstadoDestino">
+<option value="">Selecciona un estado</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Cantidad:</label>
+<input type="number" id="nuevaCantidad" min="1" value="1" required>
+<span id="stockDisponible" style="font-size: 0.85em; color: #666; margin-top: 5px; display: block;"></span>
+</div>
+
+<div class="form-group">
+<label>Usuario Responsable:</label>
+<input type="text" id="nuevoUsuario" readonly>
+</div>
+
+<div class="form-group">
+<label>Observación:</label>
+<textarea id="nuevasObservaciones" rows="3"></textarea>
+</div>
+
+<div class="modal-footer">
+<button type="button" class="btn-cancelar" onclick="cerrarModalNuevo()">Cancelar</button>
+<button type="button" class="btn-guardar" onclick="guardarNuevoMovimiento()">Guardar</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+
+<script src="api.js"></script>
+<script>
+try {
+    if (!isLoggedIn()) {
+        window.location.href = "Login.html";
+    } else {
+        mostrarUsuarioLogueado();
+    }
+} catch (err) {
+    console.error("Error en script inline de Movimientos:", err);
+}
+</script>
+<script src="Movimientos.js"></script>
+
+</body>
+</html>

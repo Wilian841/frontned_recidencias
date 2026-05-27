@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="Estilos.css">
+
+<!-- Iconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+<div class="logo">
+<div class="logo-icon">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+
+<div>
+<h2>Inventario</h2>
+<p>Sistema Escolar</p>
+</div>
+</div>
+
+<nav class="menu">
+
+<a href="Dashboard.html" class="active"><i class="fa-solid fa-table-columns"></i> Dashboard</a>
+<a href="Activos.html"><i class="fa-solid fa-box"></i> Activos</a>
+<a href="Movimientos.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimientos</a>
+<a href="Reportes.html"><i class="fa-solid fa-file"></i> Reportes</a>
+<a href="Usuarios.html"><i class="fa-solid fa-users"></i> Usuarios</a>
+
+</nav>
+
+<div class="logout">
+<button onclick="logout()">
+<i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+</button>
+</div>
+
+</aside>
+
+
+<!-- CONTENIDO -->
+<main class="content">
+
+<header class="dashboard-header">
+<h1>Dashboard</h1>
+<div style="margin-left:auto; display:flex; align-items:center; gap:1rem;">
+    <span id="userDisplay" style="font-weight:500; color:#4a5568;"></span>
+    <div class="notifications">
+<button id="notificationBtn" class="notification-btn">
+<i class="fa-solid fa-bell"></i>
+<span id="notificationCount" class="notification-count">0</span>
+</button>
+<div id="notificationDropdown" class="notification-dropdown">
+<div class="notification-header">
+<h3>Notificaciones</h3>
+</div>
+<div id="notificationList" class="notification-list">
+<!-- Notificaciones se cargarán aquí -->
+</div>
+</div>
+</div>
+</header>
+
+<p class="date">
+<i class="fa-solid fa-calendar"></i>
+Jueves, 12 de Febrero 2026
+</p>
+
+
+<!-- TARJETAS -->
+<div class="cards">
+
+<div class="card">
+<div class="icon blue"><i class="fa-solid fa-box"></i></div>
+<h4>Total de Activos</h4>
+<h2>1547</h2>
+<p>+12% vs mes anterior</p>
+</div>
+
+<div class="card">
+<div class="icon green"><i class="fa-solid fa-couch"></i></div>
+<h4>Total de Mobiliario</h4>
+<h2>423</h2>
+<p>+5% vs mes anterior</p>
+</div>
+
+<div class="card">
+<div class="icon purple"><i class="fa-solid fa-desktop"></i></div>
+<h4>Total de Equipos</h4>
+<h2>689</h2>
+<p>+8% vs mes anterior</p>
+</div>
+
+<div class="card">
+<div class="icon orange"><i class="fa-solid fa-folder"></i></div>
+<h4>Total de Archivos</h4>
+<h2>435</h2>
+<p>+3% vs mes anterior</p>
+</div>
+
+<div class="card">
+<div class="icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+<h4>Activos Dañados</h4>
+<h2>28</h2>
+<p>Requiere atención</p>
+</div>
+
+</div>
+
+
+<!-- TABLA -->
+<div class="table-box">
+
+<div class="table-header">
+<h2>Últimos Movimientos</h2>
+<p>Registro de las últimas actividades del sistema</p>
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>N° Movimiento</th>
+<th>Fecha</th>
+<th>Nombre (Producto)</th>
+<th>Tipo Movimiento</th>
+<th>Cantidad</th>
+<th>Usuario</th>
+<th>Estado Movimiento</th>
+</tr>
+</thead>
+
+<tbody id="ultimosMovimientos">
+
+<tr>
+<td>MOV-001</td>
+<td>12/02/2026</td>
+<td>Laptop HP ProBook 450 G8</td>
+<td><span class="badge reasignacion">Reasignacion</span></td>
+<td>-</td>
+<td>María González</td>
+<td><span class="status green">Completado</span></td>
+</tr>
+
+<tr>
+<td>MOV-002</td>
+<td>12/02/2026</td>
+<td>Proyector Epson EB-X41</td>
+<td><span class="badge estado">Cambio de estado</span></td>
+<td>-</td>
+<td>Carlos Ramírez</td>
+<td><span class="status blue">En proceso</span></td>
+</tr>
+
+<tr>
+<td>MOV-003</td>
+<td>11/02/2026</td>
+<td>Sillas de oficina</td>
+<td><span class="badge reasignacion">Reasignacion</span></td>
+<td>-</td>
+<td>Ana Martínez</td>
+<td><span class="status green">Completado</span></td>
+</tr>
+
+<tr>
+<td>MOV-004</td>
+<td>11/02/2026</td>
+<td>Monitor Samsung 19"</td>
+<td><span class="badge baja">Baja</span></td>
+<td>-</td>
+<td>Jorge López</td>
+<td><span class="status yellow">Cancelado</span></td>
+</tr>
+
+<tr>
+<td>MOV-005</td>
+<td>10/02/2026</td>
+<td>Escritorio ejecutivo</td>
+<td><span class="badge reasignacion">Reasignacion</span></td>
+<td>-</td>
+<td>Patricia Ruiz</td>
+<td><span class="status green">Completado</span></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</main>
+
+<!-- Modal de confirmación de recepción -->
+<div id="confirmationModal" class="confirmation-modal">
+<div class="confirmation-content">
+<h3>Confirmar Recepción</h3>
+<p id="confirmationMessage">¿Confirmas que has recibido el activo?</p>
+<div class="confirmation-buttons">
+<button id="confirmBtn" class="btn-confirm">Confirmar</button>
+<button id="cancelConfirmBtn" class="btn-cancel">Cancelar</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<script src="api.js"></script>
+<script>
+try {
+    if (!isLoggedIn()) {
+        window.location.href = "Login.html";
+    } else {
+        mostrarUsuarioLogueado();
+    }
+} catch (err) {
+    console.error("Error en script inline de Dashboard:", err);
+}
+</script>
+<script src="Dashboard.js"></script>
+
+</body>
+</html>
